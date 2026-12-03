@@ -825,7 +825,7 @@ GameObject:
   - component: {fileID: 1543800576}
   - component: {fileID: 1543800577}
   m_Layer: 0
-  m_Name: Service
+  m_Name: RemoteConfigSample
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -858,6 +858,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23ba23f075eed16418111b2675d86381, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  view: {fileID: 1857353242}
 --- !u!1 &1857353237
 GameObject:
   m_ObjectHideFlags: 0
@@ -974,7 +975,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 522cdcde40121de4a97d272b55a82695, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  remoteConfigService: {fileID: 1543800577}
   messageText: {fileID: 1025990068}
   coinsText: {fileID: 663909574}
 --- !u!1660057539 &9223372036854775807
