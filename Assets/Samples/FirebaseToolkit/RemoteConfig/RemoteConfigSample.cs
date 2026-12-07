@@ -6,12 +6,18 @@ namespace FirebaseToolkit.Samples.RemoteConfig
 {
     public sealed class RemoteConfigSample : MonoBehaviour
     {
-        [SerializeField] private HomeView view;
+        [SerializeField] private RemoteConfigView view;
+
+        private RemoteConfigPresenter presenter;
+
+        private void Awake()
+        {
+            presenter = new RemoteConfigPresenter(view, new RemoteConfigService());
+        }
 
         private async void Start()
         {
             var lifetime = destroyCancellationToken;
-            var presenter = new HomePresenter(view, new RemoteConfigService());
 
             try
             {
@@ -23,5 +29,7 @@ namespace FirebaseToolkit.Samples.RemoteConfig
                 Debug.LogWarning($"Remote Config could not refresh. {error.Message}");
             }
         }
+
+        private void OnDestroy() => presenter = null;
     }
 }

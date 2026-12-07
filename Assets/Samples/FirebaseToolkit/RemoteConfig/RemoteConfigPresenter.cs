@@ -6,17 +6,17 @@ using FirebaseToolkit.RemoteConfig;
 
 namespace FirebaseToolkit.Samples.RemoteConfig
 {
-    public sealed class HomePresenter
+    public sealed class RemoteConfigPresenter
     {
         private const string WelcomeMessageKey = "welcome_message";
         private const string StartingCoinsKey = "starting_coins";
         private const string DefaultMessage = "Welcome (default)";
         private const long DefaultCoins = 50;
 
-        private readonly IHomeView view;
+        private readonly IRemoteConfigView view;
         private readonly IRemoteConfigService config;
 
-        public HomePresenter(IHomeView view, IRemoteConfigService config)
+        public RemoteConfigPresenter(IRemoteConfigView view, IRemoteConfigService config)
         {
             this.view = view;
             this.config = config;
