@@ -9,6 +9,7 @@ namespace FirebaseToolkit.Samples.Phone
         private readonly IPhoneView view;
         private readonly IPhoneSignIn service;
         private readonly Func<Exception, string> describeError;
+        private readonly Func<Exception, bool> isSessionExpired;
         private readonly string defaultCountryCode;
         private PhoneScreen screen;
         private string verificationId;
@@ -17,12 +18,13 @@ namespace FirebaseToolkit.Samples.Phone
         private Func<Task<string>> pendingAutoSignIn;
 
         public PhonePresenter(IPhoneView view, IPhoneSignIn service, string defaultCountryCode,
-            Func<Exception, string> describeError)
+            Func<Exception, string> describeError, Func<Exception, bool> isSessionExpired)
         {
             this.view = view;
             this.service = service;
             this.defaultCountryCode = defaultCountryCode;
             this.describeError = describeError;
+            this.isSessionExpired = isSessionExpired;
             view.SendRequested += SendCode;
             view.CodeSubmitted += SubmitCode;
             Show(PhoneScreen.Number);
@@ -123,6 +125,7 @@ namespace FirebaseToolkit.Samples.Phone
                 }
                 else
                 {
+                    if (isSessionExpired(error)) verificationId = null;
                     if (verificationId == null) attempt++;
                     Show(verificationId == null ? PhoneScreen.Number : PhoneScreen.Code, describeError(error));
                 }

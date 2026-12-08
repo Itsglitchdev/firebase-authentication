@@ -13,7 +13,8 @@ namespace FirebaseToolkit.Samples.Phone
 
         private void Awake()
         {
-            presenter = new PhonePresenter(view, new FirebasePhoneSignIn(), defaultCountryCode, AuthErrors.Describe);
+            presenter = new PhonePresenter(view, new FirebasePhoneSignIn(), defaultCountryCode,
+                AuthErrors.Describe, AuthErrors.IsPhoneSessionExpired);
         }
 
         private void OnDestroy() => presenter?.Dispose();

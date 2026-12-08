@@ -6,6 +6,10 @@ namespace FirebaseToolkit.Authentication
 {
     public static class AuthErrors
     {
+        public static bool IsPhoneSessionExpired(Exception exception) =>
+            exception.GetBaseException() is FirebaseException firebase &&
+            (AuthError)firebase.ErrorCode == AuthError.SessionExpired;
+
         public static string Describe(Exception exception)
         {
             var error = exception.GetBaseException();
